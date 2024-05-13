@@ -28,8 +28,8 @@ type Reference struct {
 
 type Snapshot struct {
 	Hash         string   `json:"hash"`
-	Timestamp    uint64   `json:"timestamp"`
-	Topology     uint64   `json:"topology"`
+	Timestamp    int64    `json:"timestamp"`
+	Topology     int64    `json:"topology"`
 	Transactions []string `json:"transactions"`
 	Version      int      `json:"version"`
 }

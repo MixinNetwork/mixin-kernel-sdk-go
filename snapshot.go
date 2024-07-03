@@ -2,12 +2,28 @@ package kernel
 
 import "encoding/json"
 
+type References struct {
+	External string `json:"external"`
+	Self     string `json:"self"`
+}
+
+type Witness struct {
+	Signature string `json:"signature"`
+	Timestamp int64  `json:"timestamp"`
+}
+
 type SnapshotWithTransaction struct {
 	Hash         string         `json:"hash"`
+	Hex          string         `json:"hex"`
+	Node         string         `json:"node"`
+	References   *References    `json:"references"`
+	Round        int64          `json:"round"`
+	Signature    string         `json:"signature"`
 	Timestamp    uint64         `json:"timestamp"`
 	Topology     uint64         `json:"topology"`
 	Transactions []*Transaction `json:"transactions"`
-	Version      int            `json:"version"`
+	Version      int64          `json:"version"`
+	Witness      *Witness       `json:"witness"`
 }
 
 func (m *MixinNetwork) GetSnapshot(hash string) (*SnapshotWithTransaction, error) {

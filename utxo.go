@@ -33,10 +33,10 @@ func (utxo UTXO) KeysSlice() []string {
 	return keys
 }
 
-func (tx *Transaction) Deposit() *common.DepositData {
+func (tx *Transaction) Deposit() *Deposit {
 	return tx.Inputs[0].Deposit
 }
 
-func (tx *Transaction) Withdrawal() *common.WithdrawalData {
+func (tx *Transaction) Withdrawal() *Withdrawal {
 	return tx.Outputs[0].Withdrawal
 }

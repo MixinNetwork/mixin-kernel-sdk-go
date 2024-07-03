@@ -22,7 +22,7 @@ type SnapshotWithTransaction struct {
 	Timestamp    uint64         `json:"timestamp"`
 	Topology     uint64         `json:"topology"`
 	Transactions []*Transaction `json:"transactions"`
-	Version      int64          `json:"version"`
+	Version      uint8          `json:"version"`
 	Witness      *Witness       `json:"witness"`
 }
 

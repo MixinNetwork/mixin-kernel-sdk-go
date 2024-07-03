@@ -2,27 +2,42 @@ package kernel
 
 import (
 	"encoding/json"
-
-	"github.com/MixinNetwork/go-number"
-	"github.com/MixinNetwork/mixin/common"
-	"github.com/MixinNetwork/mixin/crypto"
 )
 
+type Deposit struct {
+	Chain       string `json:"chain"`
+	AssetKey    string `json:"asset_key"`
+	Transaction string `json:"transaction"`
+	Index       uint64 `json:"index"`
+	Amount      string `json:"amount"`
+}
+
+type MintInput struct {
+	Group  string `json:"group"`
+	Batch  uint64 `json:"batch"`
+	Amount string `json:"amount"`
+}
+
+type Withdrawal struct {
+	Address string `json:"address"`
+	Tag     string `json:"tag"`
+}
+
 type Input struct {
-	Hash    string              `json:"hash"`
-	Index   int                 `json:"index"`
-	Genesis string              `json:"genesis,omitempty"`
-	Deposit *common.DepositData `json:"deposit,omitempty"`
-	Mint    *common.MintData    `json:"mint,omitempty"`
+	Hash    string     `json:"hash"`
+	Index   int        `json:"index"`
+	Genesis string     `json:"genesis,omitempty"`
+	Deposit *Deposit   `json:"deposit,omitempty"`
+	Mint    *MintInput `json:"mint,omitempty"`
 }
 
 type Output struct {
-	Type       uint8                  `json:"type"`
-	Amount     number.Decimal         `json:"amount"`
-	Keys       []*crypto.Key          `json:"keys,omitempty"`
-	Script     common.Script          `json:"script,omitempty"`
-	Mask       crypto.Key             `json:"mask,omitempty"`
-	Withdrawal *common.WithdrawalData `json:"withdrawal,omitempty"`
+	Type       uint8       `json:"type"`
+	Amount     string      `json:"amount"`
+	Keys       []string    `json:"keys,omitempty"`
+	Script     string      `json:"script,omitempty"`
+	Mask       string      `json:"mask,omitempty"`
+	Withdrawal *Withdrawal `json:"withdrawal,omitempty"`
 }
 
 type Transaction struct {

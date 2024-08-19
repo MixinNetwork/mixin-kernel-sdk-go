@@ -5,14 +5,15 @@ import (
 )
 
 type Consensus struct {
-	Batch       int64  `json:"aggregator"`
-	Pledge      string `json:"payee"`
-	Pool        string `json:"signer"`
-	Spaces      []int  `json:"spaces"`
-	State       string `json:"state"`
-	Timestamp   int64  `json:"timestamp"`
-	Transaction string `json:"transaction"`
-	Works       []int  `json:"works"`
+	Aggregator  int     `json:"aggregator"`
+	Node        string  `json:"node"`
+	Payee       string  `json:"payee"`
+	Signer      string  `json:"signer"`
+	Spaces      []int64 `json:"spaces"`
+	State       string  `json:"state"`
+	Timestamp   int64   `json:"timestamp"`
+	Transaction string  `json:"transaction"`
+	Works       []int64 `json:"works"`
 }
 
 type Graph struct {

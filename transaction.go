@@ -18,11 +18,6 @@ type MintInput struct {
 	Amount string `json:"amount"`
 }
 
-type Withdrawal struct {
-	Address string `json:"address"`
-	Tag     string `json:"tag"`
-}
-
 type Input struct {
 	Hash    string     `json:"hash"`
 	Index   int        `json:"index"`
@@ -31,12 +26,17 @@ type Input struct {
 	Mint    *MintInput `json:"mint,omitempty"`
 }
 
+type Withdrawal struct {
+	Address string `json:"address"`
+	Tag     string `json:"tag"`
+}
+
 type Output struct {
 	Type       uint8       `json:"type"`
 	Amount     string      `json:"amount"`
 	Keys       []string    `json:"keys,omitempty"`
-	Script     string      `json:"script,omitempty"`
 	Mask       string      `json:"mask,omitempty"`
+	Script     string      `json:"script,omitempty"`
 	Withdrawal *Withdrawal `json:"withdrawal,omitempty"`
 }
 

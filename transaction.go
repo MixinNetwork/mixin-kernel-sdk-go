@@ -2,6 +2,8 @@ package kernel
 
 import (
 	"encoding/json"
+
+	"github.com/MixinNetwork/mixin/common"
 )
 
 type Deposit struct {
@@ -73,4 +75,46 @@ func (m *MixinNetwork) GetTransaction(hash string) (*Transaction, error) {
 		return nil, err
 	}
 	return &tx, err
+}
+
+func (tx *Transaction) TransactionType() uint8 {
+	for _, in := range tx.Inputs {
+		if in.Mint != nil {
+			return common.TransactionTypeMint
+		}
+		if in.Deposit != nil {
+			return common.TransactionTypeDeposit
+		}
+		if in.Genesis != "" {
+			return common.TransactionTypeUnknown
+		}
+	}
+
+	isScript := true
+	for _, out := range tx.Outputs {
+		switch out.Type {
+		case common.OutputTypeWithdrawalSubmit:
+			return common.TransactionTypeWithdrawalSubmit
+		case common.OutputTypeWithdrawalClaim:
+			return common.TransactionTypeWithdrawalClaim
+		case common.OutputTypeNodePledge:
+			return common.TransactionTypeNodePledge
+		case common.OutputTypeNodeCancel:
+			return common.TransactionTypeNodeCancel
+		case common.OutputTypeNodeAccept:
+			return common.TransactionTypeNodeAccept
+		case common.OutputTypeNodeRemove:
+			return common.TransactionTypeNodeRemove
+		case common.OutputTypeCustodianUpdateNodes:
+			return common.TransactionTypeCustodianUpdateNodes
+		case common.OutputTypeCustodianSlashNodes:
+			return common.TransactionTypeCustodianSlashNodes
+		}
+		isScript = isScript && out.Type == common.OutputTypeScript
+	}
+
+	if isScript {
+		return common.TransactionTypeScript
+	}
+	return common.TransactionTypeUnknown
 }

@@ -18,4 +18,5 @@ func TestInfo(t *testing.T) {
 	log.Println(info.Mint.Pool)
 	require.True(info.Mint.Batch > 1000)
 	require.True(len(info.Graph.Consensus) > 10)
+	require.True(info.Graph.Topology > 10)
 }

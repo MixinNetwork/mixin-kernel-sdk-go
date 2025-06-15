@@ -18,7 +18,7 @@ type Consensus struct {
 
 type Graph struct {
 	Consensus []Consensus `json:"consensus"`
-	Topology  int64       `json:"topology"`
+	Topology  uint64      `json:"topology"`
 }
 
 type Mint struct {

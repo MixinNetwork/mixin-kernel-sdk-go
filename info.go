@@ -17,8 +17,17 @@ type Consensus struct {
 }
 
 type Graph struct {
-	Consensus []Consensus `json:"consensus"`
-	Topology  uint64      `json:"topology"`
+	Consensus []Consensus     `json:"consensus"`
+	Topology  uint64          `json:"topology"`
+	Cache     map[string]Node `json:"cache"`
+}
+
+type CacheNode struct {
+	Node       string     `json:"node"`
+	References References `json:"references"`
+	Round      int        `json:"round"`
+	Snapshots  []Snapshot `json:"snapshots"`
+	Timestamp  int64      `json:"timestamp"`
 }
 
 type Mint struct {

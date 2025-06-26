@@ -17,9 +17,9 @@ type Consensus struct {
 }
 
 type Graph struct {
-	Consensus []Consensus     `json:"consensus"`
-	Topology  uint64          `json:"topology"`
-	Cache     map[string]Node `json:"cache"`
+	Consensus []Consensus          `json:"consensus"`
+	Topology  uint64               `json:"topology"`
+	Cache     map[string]CacheNode `json:"cache"`
 }
 
 type CacheNode struct {

@@ -25,7 +25,7 @@ type Graph struct {
 type CacheNode struct {
 	Node       string     `json:"node"`
 	References References `json:"references"`
-	Round      int        `json:"round"`
+	Round      int64      `json:"round"`
 	Snapshots  []Snapshot `json:"snapshots"`
 	Timestamp  int64      `json:"timestamp"`
 }

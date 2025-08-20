@@ -53,3 +53,13 @@ func (m *MixinNetwork) GetRoundByHash(x string) (*Round, error) {
 	err = json.Unmarshal(b, &r)
 	return &r, err
 }
+
+func (m *MixinNetwork) GetRoundByNumber(id string, number int) (*Round, error) {
+	b, err := m.callRPC("getroundbynumber", []any{id, number})
+	if err != nil || b == nil {
+		return nil, err
+	}
+	var r Round
+	err = json.Unmarshal(b, &r)
+	return &r, err
+}

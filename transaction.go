@@ -99,8 +99,6 @@ func (tx *Transaction) TransactionType() uint8 {
 			return common.TransactionTypeWithdrawalClaim
 		case common.OutputTypeNodePledge:
 			return common.TransactionTypeNodePledge
-		case common.OutputTypeNodeCancel:
-			return common.TransactionTypeNodeCancel
 		case common.OutputTypeNodeAccept:
 			return common.TransactionTypeNodeAccept
 		case common.OutputTypeNodeRemove:
